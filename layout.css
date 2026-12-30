@@ -1,0 +1,292 @@
+/* Let the content define the height. Only the illustrated map needs a square. */
+:root{--bottom:max(6px,env(safe-area-inset-bottom))}
+main>*,#coach,#tip,.line strong,.excerpt,.before,.keys,.class{min-width:0;overflow-wrap:anywhere}
+.shell:has(#lesson:not([hidden])){width:min(95vw,1820px)}
+#lesson{grid-template-columns:minmax(250px,25%) minmax(0,1fr) minmax(270px,24%);gap:clamp(12px,1.2vw,24px)}
+.previous{padding:21px 20px;display:flex;flex-direction:column;gap:4px}
+.previous h3{margin:0;display:flex;justify-content:space-between;align-items:center;font-size:21px}
+.previous small{color:#417971;font-size:13px;font-weight:normal}
+.before{display:block;background:none;border:0;border-top:1px dashed #b6d1c7;flex:1;border-radius:0;color:var(--ink);padding:10px 4px 4px;margin-top:9px;text-align:left}
+.before:hover,.before.playing{background:#e6f4e8}
+.before em{float:right;font:italic bold 18px Georgia;color:#407970;background:transparent}
+.before b{display:block;color:#14746a;font-size:13px;margin:4px 0}
+.before b:nth-of-type(2){color:#996229;margin-top:10px}
+.before strong,.before span{display:block;font:600 clamp(16px,1.06vw,19px)/1.35 'Segoe UI',sans-serif}
+.before span{font:14px/1.45 'Malgun Gothic',sans-serif;color:#446866;margin-top:2px}
+.guideSteps{margin:auto 0;padding:20px 6px;line-height:1.65}
+.guideSteps img{width:37%;max-height:150px;object-fit:contain;display:block;margin:0 auto 24px}
+.guideSteps strong{display:block;font-size:19px;margin-bottom:10px}
+.guideSteps ol{padding-left:24px;font-size:15px}
+.guideSteps li{padding:3px 0}
+#recentLines,#wordMenu{display:none}
+.maskedTerms{grid-column:1/-1;margin:0;background:#ecf4e9;border-radius:13px;padding:17px;font-size:15px}
+#lesson .portrait{aspect-ratio:1.1}
+#lesson .context{padding:17px}
+.context .visual{min-height:65px}
+#lesson .line strong{font-size:clamp(22px,1.9vw,35px)}
+#lesson .line{min-height:105px}
+#tip b{font:650 20px 'Segoe UI',sans-serif}
+#tip small,#variant small{display:block;font:14px/1.35 'Malgun Gothic',sans-serif;margin:3px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.swap{font-size:14px;background:#fffbf0;color:#7c4818;padding:5px 8px;border-radius:7px;font-weight:600}
+.swap[aria-pressed=true]{background:#19615c;color:white}
+#variant span{text-align:left}
+#shadow,#record,#soloRecord{background:#146c64;color:white}
+#record.hot,#soloRecord.hot,#shadow.active{background:#a2362b}
+#tools[aria-expanded=true],#toggleSolo[aria-expanded=true]{background:#194f50;color:white}
+.recMenu{background:#f4eddb;display:flex;align-items:center;gap:7px;padding:10px 12px;border-radius:12px;flex-wrap:wrap}
+.recMenu p{flex:1 1 200px;line-height:1.4;font-size:13px;margin:0;color:#614a29}
+.recMenu button{font-size:14px;padding:8px 12px;background:#fffaf2}
+#solo .adjunct button{background:#f1eee0}
+#solo .adjunct button[aria-expanded=true]{background:#194f50}
+#status:empty,#soloStatus:empty{display:none}
+#status{font-size:14px;min-height:0}
+.class .keys{gap:5px;flex-wrap:wrap}
+.class .keys button{padding:7px 10px}
+#lesson .talk button{min-height:44px}
+#lesson .talk,#solo .navigation{position:sticky;bottom:0;background:var(--paper);z-index:2}
+#lesson .class,#solo .booth{overflow:clip}
+#lesson .keys.locked+#coach{min-height:70px}
+#lesson .talk:has(#shadow[hidden]) #next{max-width:none}
+#lesson .talk .gold{flex:1.12}
+#solo .scenery{background-size:100% 200%;max-height:none}
+#solo .desk .script{max-height:390px;overflow-y:auto}
+#solo .scriptRow.playing{box-shadow:inset 4px 0 #137763}
+#solo .scriptRow[aria-pressed=true] i{background:#146c64;color:white}
+#solo .whole div{line-height:1.3}
+#dailyPractice .modelTip{font-size:14px}
+#dailyPractice .pace{font-size:13px;min-height:1.3em;color:#146c64;margin-top:6px}
+#dailyPractice .noPeek{background:#e0efe6;border-radius:12px;padding:12px}
+#dailyPractice .ratings{margin-top:9px}
+#dailyPractice .reviewAction{display:flex;gap:7px;align-items:stretch}
+#dailyPractice .reviewAction button{flex:1}
+@media(min-width:1500px){
+ .shell:has(#solo:not([hidden])){width:min(90vw,1550px)}
+ .shell:has(#home:not([hidden])){width:min(90vw,clamp(1270px,133vh,1620px))}
+ #lesson .class{gap:clamp(10px,1.4vh,18px)}
+ #lesson .context h2{font-size:23px}
+ #lesson .context .visual{min-height:72px}
+ #lesson .line{padding:18px 20px}
+ #lesson .line span{font-size:17px}
+ .booth .excerpt strong{font-size:clamp(30px,2.1vw,42px)}
+ #solo .scriptRow{padding:10px 12px;font-size:19px}
+}
+@media(min-width:851px) and (max-height:820px), (min-width:851px) and (max-width:1300px){
+ #lesson .class{gap:8px;padding:14px 16px}
+ #lesson .portrait{aspect-ratio:1.22}
+ #lesson .line{min-height:85px;padding:9px 13px}
+ #lesson .keys button{padding:7px 8px}
+ #lesson #coach{min-height:55px;padding:9px 12px}
+ .previous{padding:15px}
+ .previous h3{font-size:17px}
+ .previous h3 small{font-size:12px}
+ .before strong{font-size:15px}.before span{font-size:13px}
+ .before{margin-top:6px;padding-top:6px}
+ .context .visual{min-height:54px}
+}
+@media(max-width:1150px){
+ #lesson{grid-template-columns:35% minmax(0,1fr)}
+ #lesson .previous{display:none}
+ #recentLines{display:block;color:#28685f;background:none;font-size:13px;text-align:center;padding:6px;border-radius:0;border-block:1px dashed #b9d6ca}
+}
+@media(max-width:850px){
+ .shell:has(#lesson:not([hidden])){width:94vw;max-width:675px}
+ #lesson{grid-template-columns:1fr;gap:10px}
+ #lesson .companion{display:grid;grid-template-columns:90px minmax(0,1fr)}
+ #lesson .portrait{aspect-ratio:auto;height:100%;min-height:85px}
+ #lesson .portrait .face{width:100%;height:100%;aspect-ratio:auto;top:0;max-height:none}
+ #lesson .portrait .who b{font-size:0}
+ #lesson .context{padding:10px}
+ #lesson .context h2{font-size:16px}
+ #lesson .context .studyBar,#object,#storyText{display:none}
+ #wordMenu{display:inline-block;color:#166d64;font-size:13px;padding:7px 10px;margin-top:6px}
+ #lesson .class{gap:8px;padding:11px}
+ #lesson .line{min-height:87px;padding:9px 13px}
+ #lesson .line strong{font-size:21px}
+ #variant{margin:0;width:100%;padding:6px 8px;font-size:13px}
+ #variant small{font-size:13px;margin:0}
+ #tip b{font-size:17px}#tip small{font-size:13px}#coach{padding:9px}
+ .swap{padding:5px;font-size:12px;min-height:31px}
+ .chips{gap:4px}
+ #lesson .class .keys{gap:4px;justify-content:space-between}
+ #lesson .class .keys button{font-size:12px;white-space:nowrap;padding:9px 5px;margin:0;flex:1;min-height:36px}
+ #again svg{display:none}
+ #lesson .talk,#solo .navigation{bottom:0;padding-block:5px var(--bottom);box-shadow:0 -7px 12px -10px #42655b}
+ #solo .desk .scenery{background-size:auto 200%}
+ .recMenu p{flex-basis:100%}
+ .recMenu button{flex:1}
+ #solo .tools:not(.navigation){flex-wrap:wrap}
+ #solo .tools button{min-height:38px}
+ #wordReturn{position:sticky;bottom:0}
+ #body .previous{padding:0}
+ #home{gap:9px}
+ #card .cover{min-height:100px;max-height:122px}
+ #card #scene{min-height:0}
+ #card .inner{gap:7px;padding:10px 13px}
+ #card .inner .fine{margin:0}
+ #card .sample{padding-block:6px}
+ #card #start{padding-block:10px}
+}
+@media(max-width:480px){
+ #paths{gap:6px;margin-bottom:9px}
+ #paths .portal i{height:40px}
+ #paths #daily{height:46px}
+ #daily img{height:41px}
+ #card .inner h2{font-size:17px}
+ #lesson .keys #star{font-size:0}
+ #lesson .keys #star:after{content:'☆';font-size:17px}
+ #lesson .keys #star.saved:after{content:'★'}
+ #lesson .keys #star{flex:0 0 32px}
+ #lesson .class .keys #star{font-size:0;line-height:1;padding:6px}
+ #lesson .line strong{font-size:20px}
+ #lesson .line{width:98%}
+ #coach img{width:29px}
+ .class .top{gap:4px}
+ #solo .booth{gap:8px;padding:11px}
+}
+@media (min-width:570px) and (max-height:540px) and (orientation:landscape){
+ .shell:has(#lesson:not([hidden])),.shell:has(#solo:not([hidden])){width:98vw;max-width:none}
+ .shell:has(#lesson:not([hidden])) header,.shell:has(#solo:not([hidden])) header,
+ .shell:has(#lesson:not([hidden])) footer,.shell:has(#solo:not([hidden])) footer,#lesson .previous,#lesson .companion{display:none}
+ #lesson{display:block;padding-block:5px}
+ #lesson .class{display:grid;grid-template-columns:1.08fr 1fr;grid-template-rows:auto 5px auto 1fr auto auto auto;align-items:center;padding:9px 13px;gap:6px 13px;min-height:calc(100dvh - 10px);border-radius:14px}
+ #lesson .top,#lesson .track{grid-column:1/-1}
+ #lesson .top #phase{margin-right:auto}
+ #lesson .top #miniTerms{display:block}
+ #exchange{grid-area:3/1/5/2;height:100%}
+ #lesson .line{width:100%;min-height:78px;flex:1;padding:8px 12px}
+ #lesson .line strong{font-size:20px}
+ #lesson .line span{font-size:14px}
+ #variant{grid-area:3/2;margin:0;width:100%;padding:6px 8px}
+ #lesson .keys{grid-area:5/2}
+ #coach{grid-area:4/2;padding:7px}
+ #recentLines{grid-area:5/1}
+ #recTools{grid-area:6/1/7/3;padding:5px 9px}
+ #recTools p{flex-basis:180px}
+ #status{grid-area:6/1/7/3;font-size:12px}
+ #lesson:has(#recTools:not([hidden])) #status{grid-area:7/1/8/3}
+ #lesson:has(#recTools:not([hidden])) .talk{grid-row:8}
+ #lesson .talk{grid-area:7/1/8/3;padding:0}
+ #lesson .talk button{min-height:40px;padding:8px}
+ #lesson .keys button,.class .top button{font-size:12px;padding:7px 6px}
+ #tip b{font-size:17px}#tip small{font-size:13px}
+ #coach img{display:none}
+ #lesson .keys{gap:4px;flex-wrap:wrap}
+ .chips{margin-top:3px}
+ .swap{min-height:27px;padding:4px 6px}
+ #solo{grid-template-columns:33% minmax(0,1fr);gap:9px;align-items:start;padding-block:5px}
+ #solo .desk{display:block}#solo .desk .scenery{aspect-ratio:2;height:auto;min-height:0;background-size:100% 200%}
+ #solo .script{display:none}
+ #solo .booth{padding:10px;gap:6px;min-height:calc(100dvh - 10px)}
+ #solo .excerpt{gap:5px;min-height:100px;padding:10px}
+ #solo .excerpt strong{font-size:22px}
+ #solo .callout{padding:6px 10px}
+ #solo .tools button,#solo .top button{font-size:13px;min-height:34px;padding:7px 5px}
+ #solo .navigation{padding:0}
+ #solo .description{padding:10px}
+ #solo .description h2{font-size:17px}
+ .recMenu p{font-size:12px}
+}
+@media(max-width:569px), (min-height:541px), (orientation:portrait){#miniTerms{display:none}}
+/* Compact map landing. Keep the topic and its primary action together. */
+@media(max-width:850px){
+ #card{overflow:clip}
+ #card #start{position:sticky;bottom:var(--bottom);z-index:3}
+ #card #scene{font-size:14px}
+ #card .inner{gap:6px}
+ #card .cover{min-height:83px}
+ #card .cover .who{padding:3% 5%;line-height:1.23}
+ #card .cover .face{top:-18%}
+}
+@media(min-width:481px) and (max-width:850px){
+ #paths{grid-template-columns:1.5fr 1fr 1fr;gap:6px}
+ #paths #daily{grid-column:auto;height:49px;padding:0 6px}
+ #paths .portal i{height:49px}
+ #paths #daily img{height:41px}
+ #paths button{font-size:14px;gap:5px}
+ #paths #daily small{display:none}
+ #home #map{height:clamp(322px,43svh,514px);aspect-ratio:auto;background-size:cover}
+ #home #regions{padding:2px;top:1.4%}
+ #home #regions button{padding:4px 10px;font-size:13px}
+ #card .cover h1{font-size:26px}
+ #card .cover .face{width:40%;top:-45%}
+ #card .cover .who{padding:1% 4%}
+ #card .cover .who b,#card .cover .who span{font-size:14px}
+}
+@media(max-width:480px){
+ #map{height:clamp(263px,36svh,350px)}
+ #home #regions{top:1%;padding:1px}
+ #home #regions button{padding-block:4px}
+ #card .cover h1{font-size:26px}
+ #card .cover .face{width:47%}
+ #card #start{padding-block:9px}
+}
+@media(max-width:480px) and (max-height:785px){
+ #card #scene{order:2}
+ #card #guide{order:3}
+ #card .cover{min-height:68px}
+ #card .cover h1{font-size:22px}
+ #card .cover .face{top:-24%}
+ #card .inner{padding:8px 10px;gap:5px}
+ #card .inner .sample{padding-block:5px}
+ #card .inner .sample strong{font-size:17px}
+ #card #start{padding-block:8px}
+}
+@media(min-width:620px) and (max-height:540px) and (orientation:landscape){
+ .shell:has(#home:not([hidden])){width:97vw;max-width:none;display:grid;grid-template-columns:minmax(235px,35%) minmax(0,1fr);column-gap:7px}
+ .shell:has(#home:not([hidden])) header{gap:5px;height:52px}
+ #home,footer{grid-column:1/-1}
+ #home{grid-template-columns:clamp(272px,min(43vw,81dvh),420px) minmax(0,1fr);gap:9px}
+ #home #map{height:100%;aspect-ratio:auto;background-size:cover}
+ #home #island{border-width:3px}
+ #home .legend,#home #resume,#home .regionHint{font-size:11px;padding:5px 6px}
+ #home .caption{gap:5px}
+ #home .pin{font-size:12px;padding:.32em .49em}
+ #home #regions button{font-size:12px;padding:4px 8px}
+ header .stats,#logo small,#settings span,#paths #daily small,#paths .portal small,#paths button:after{display:none}
+ #logo{gap:5px;padding:4px}
+ #logo .brandIcon{width:30px}#logo .brandName{width:77px}
+ header button{padding:8px;font-size:13px}
+ #paths{margin:5px 0 6px;grid-template-columns:1.25fr 1fr 1fr;align-items:center;gap:6px}
+ #paths button,#paths #daily{height:40px;font-size:14px;padding:0 6px 0 0;gap:7px;justify-content:flex-start;border-radius:10px;grid-column:auto}
+ #paths .portal i,#paths #daily img{height:40px}
+ #paths .portal i{flex-basis:34%;background-size:auto 200%}
+ #card .inner{padding:8px 12px;gap:6px}
+ #card .cover{min-height:66px;max-height:106px}
+ #card .cover .who{padding:0 4%;line-height:1.2}
+ #card .cover .who b,#card .cover .who span{font-size:12px}
+ #card .cover h1{font-size:22px}
+ #card .cover .face{top:-32%;width:39%}
+ #card .bar button,#card .tab button{font-size:13px;padding:6px}
+ #topicIndex,#rank{font-size:12px}
+ #card .sample{padding:6px 10px}
+ #card .sample strong{font-size:17px}
+ #card .sample small{font-size:13px;margin:1px 0 0}
+ #card .subject h2{font-size:17px}
+ #card #start{padding:7px;font-size:16px;min-height:38px}
+ #card #guide{display:none}
+ #card #scene{font-size:13px;min-height:0}
+}
+@media(min-width:620px) and (max-height:540px) and (orientation:landscape){
+ #review svg,#daily>i{display:none}
+ #paths #daily img{width:36px}
+ #paths .portal i{min-width:0;aspect-ratio:auto}
+ #paths button,#paths #daily{white-space:nowrap;gap:4px;font-size:13px}
+ #steps{padding-inline:5px}
+ #review{white-space:nowrap}
+ #logo .brandName{width:70px}
+}
+@media(min-width:620px) and (max-width:730px) and (max-height:540px) and (orientation:landscape){
+ #paths #daily img{display:none}
+ #paths #daily{justify-content:center}
+ #paths .portal i{flex-basis:30%}
+ #review{padding-inline:5px;font-size:12px}
+ #logo .brandName{width:64px}
+ #logo .brandIcon{width:26px}
+}
+@media(min-width:620px) and (max-height:373px) and (orientation:landscape){
+ #card #scene,#paths #steps,#paths .portal i,#paths #daily img,#review svg{display:none}
+ #paths button,#paths #daily{justify-content:center}
+ #card .inner{gap:4px}
+ #card .cover{min-height:60px}
+}

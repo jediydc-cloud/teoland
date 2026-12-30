@@ -1,0 +1,12 @@
+#body .recordGate{width:100%;display:flex;align-items:center;justify-content:space-between;gap:.45rem;text-align:left;font-weight:bold;background:#e1f1eb;color:#155c58;padding:.75rem .9rem;border-radius:.85rem}
+.recordGate span{font-size:.86em}
+.vault{display:grid;gap:12px;line-height:1.55;color:#173d43}
+.vault p,.vault strong,.vault small{margin:0;overflow-wrap:anywhere}
+.vault small{color:#465f63;font-size:14px}
+.vault button{min-height:44px;white-space:normal}
+.vault #backupSelect,.vault #undoImport,.vault #cancelImport{padding:10px;border-radius:14px;background:#dcefe9;color:#10544d;font-weight:700}
+#backupPreview{background:#fff0cf;padding:15px;border-radius:16px;display:grid;gap:10px}
+#backupPreview>div{display:grid;gap:10px;grid-template-columns:1fr 2fr}
+#backupNote{color:#804421;font-size:14px;font-weight:600}
+#backupNote:empty{display:none}
+@media(max-width:430px){#body .recordGate{font-size:14px}.vault{gap:9px}.vault small,.vault p{font-size:13px}}

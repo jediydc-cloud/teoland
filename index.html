@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103f45"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>테오랜드 0.8.10 · 테오와 떠나는 영어 여행</title><link rel="icon" type="image/svg+xml" href="assets/teoland-tab.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="district.css"><link rel="stylesheet" href="practice.css"><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="study.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="town-map.css">
+<link rel="stylesheet" href="backup.css"><meta name="description" content="비버 테오와 카페, 공항, 물류센터를 여행하며 영어로 말해 보세요. 하루 15분 퀘스트와 단어 탐험, 낭독을 무료로 이용하세요.">
+</head><body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="house" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V3m0 1c6-4 9 5 16 1v10c-7 4-10-5-16-1z"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.7 7.3-3 6.4-6.4 3 3-6.4z"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q5-2 10 0 5-2 10 0V5q-6-2-10 1v14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" height="13" width="6" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/></symbol>
+<symbol id="opts" viewBox="0 0 24 24"><path d="M4 7h5m5 0h6M4 17h9m5 0h2"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+</defs></svg>
+<div class="shell"><header>
+<button id="logo" aria-label="테오랜드 홈"><svg class="brandIcon" aria-hidden="true" viewBox="254 109 704 704"><image href="assets/teoland-logo.webp" width="1280" height="1280"/></svg>
+<span><svg class="brandName" aria-hidden="true" viewBox="141 831 970 260"><image href="assets/teoland-logo.webp" width="1280" height="1280"/></svg><small id="edition">테오와 떠나는 영어 여행</small></span></button>
+<div class="stats"><span>오늘 <b id="time">00:00</b></span><span>연습한 상황 <b id="count">0</b></span></div>
+<button id="review"><svg><use href="#book"/></svg>복습 수첩 <em id="due"></em></button>
+<button id="settings" aria-label="학습 설정"><svg><use href="#opts"/></svg><span>학습 설정</span></button>
+</header>
+<nav id="paths" aria-label="오늘의 연습">
+<button id="daily"><img alt="" src="assets/teo.webp"><span>오늘의 15분 <b id="steps"></b><small id="dailyTip">일일 퀘스트</small></span><i><i></i></i></button>
+<button class="portal" id="words"><i class="atlas"></i><span>단어 탐험<small>그림 16곳 · 3,161단어</small></span></button>
+<button class="portal" id="studio"><i class="art"></i><span>테오의 집<small>자기소개 · 내 원고</small></span></button>
+<button class="portal" id="reading"><i class="art read"></i><span>도서관<small>고전 명문장 · 낭독</small></span></button>
+</nav>
+<main id="vocab" hidden></main>
+<main id="solo" hidden></main>
+<main id="home">
+<section id="island" aria-label="테오랜드 마을 지도"><div id="map" role="group"><nav id="regions" aria-label="지도 전환"></nav><div id="pins"></div><img id="hero" alt="여행하는 비버 테오" src="assets/teo.webp">
+<div class="caption"><span class="regionHint">장소 추천</span><button class="legend band0"><i></i>왕초급</button><button class="legend band1"><i></i>초급</button><button class="legend band2"><i></i>중급</button><button class="legend band3"><i></i>고급</button></div><button id="resume" hidden></button></div></section>
+<section class="paper" id="card">
+<div class="cover"><div class="face"></div><div class="who"><b id="place"></b><h1 id="name"></h1><span id="role"></span></div></div>
+<div class="inner"><div class="bar choice"><span id="topicIndex"></span><button id="catalog">주제 목록 ▾</button><button id="random">다른 주제 ↻</button></div>
+<div class="subject"><h2 id="title"></h2><b id="rank"></b></div><p id="scene"></p>
+<button class="sample" id="preview"><span><strong id="openQ" lang="en"></strong><small id="openK"></small></span><svg><use href="#vol"/></svg></button>
+<div class="tab" id="level"><button data-mode="0">따라 말하기</button><button data-mode="1">혼자 답하기</button><button data-mode="2">듣고 말하기</button></div>
+<button class="gold wide" id="start"><svg><use href="#play"/></svg><span></span></button><p class="fine" id="guide"></p></div></section>
+<section class="paper" id="station" hidden aria-labelledby="stationName">
+ <div id="stationScene"><div><small id="stationArea"></small><h1 id="stationName"></h1></div></div>
+ <div class="inner"><div id="stationInfo"></div><button class="gold wide" id="visitRoom"></button>
+ <div class="stationNav"><button id="stationMore"></button><button id="returnToTalk"></button></div></div>
+</section></main>
+<main id="lesson" hidden>
+<section class="paper companion"><div class="portrait"><div class="face"></div><div class="who"><b id="location"></b><h1 id="tutor"></h1></div></div>
+<div class="context"><h2 id="story"></h2><p id="storyText"></p><button id="wordMenu">단어와 표현 보기⌄</button><div class="studyBar"><b>단어 2 · 표현 2</b><button id="hideTerms">뜻 가리기</button></div><div id="object"></div></div></section>
+<section class="paper class"><div class="bar top"><button id="back">‹ 테오랜드</button><button id="prev" aria-label="이전 문답">←</button><b id="phase"></b><button id="miniTerms">단어</button><button id="continuous">연속 듣기</button><button id="speed" title="재생 속도"></button></div>
+<div class="track"><span></span></div>
+<div id="exchange"></div><button id="variant" hidden></button>
+<button id="recentLines"></button><div class="bar keys"><button id="again"><svg><use href="#vol"/></svg>다시 듣기</button><button id="meaning">해석</button><button id="reveal">힌트</button><button id="tools" aria-expanded="false" aria-controls="recTools">연습 도구 ⌄</button><button id="star">☆ 저장</button></div>
+<div id="coach"><img src="assets/teo.webp" alt=""><span id="tip"></span></div>
+<div class="recMenu" id="recTools" hidden><p>내 목소리로 읽고 예문과 비교하세요. 자동 채점은 없으며 문답을 넘기면 지워져요.</p><button id="record"><svg><use href="#mic"/></svg><span>따라 녹음</span></button><button id="compare" disabled>듣고 비교</button></div><div class="talk"><button id="shadow"><svg><use href="#vol"/></svg><span>따라 말하기</span></button><button class="gold" id="next">다음 문장 →</button></div>
+<div id="status" role="status"></div>
+</section><aside id="memory" class="paper previous"></aside></main>
+<footer><span>TeoGamz　·　테오랜드 0.8.10</span><span id="help"></span><button id="about">학습 안내</button></footer>
+</div><dialog id="panel"><div class="bar head"><h2 id="heading"></h2><button id="close" aria-label="닫기">✕</button></div><div id="body"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="supermemo.js"></script><script src="courses/en/course.js"></script><script src="courses/en/bank.js"></script><script src="courses/en/speaking.js"></script><script src="voice.js"></script><script src="main.js"></script><script src="links.js"></script><script src="practice.js"></script><script src="solo.js"></script><script src="lesson-tools.js"></script><script src="vocab.js"></script><script src="word-talk.js"></script><script src="town-map.js"></script><script src="backup.js"></script><script src="travel.js"></script></body></html>

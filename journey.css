@@ -1,0 +1,108 @@
+.atlas.page1{background-image:url(assets/scenes1.webp)}
+/* 단어 탐험과 말하기 */
+.autoWords,.roundFlags{display:flex;align-items:center;justify-content:center;gap:8px}
+.autoWords{color:#285950;cursor:pointer;font-size:14px;font-weight:650;min-height:32px}
+#vocab .autoWords{white-space:nowrap;font-size:14px}
+#vocab .autoWords input{margin:0;flex:0 0 18px;width:18px;height:18px;accent-color:#076f64}
+.roundFlags{gap:18px;flex-wrap:wrap}
+#wordChat{justify-content:space-between;text-align:left;padding:13px 18px}
+#wordChat b{font-size:25px}
+#wordChat small{display:block;margin-top:4px;overflow-wrap:anywhere;font-size:16px;font-weight:600}
+#wlist .sayOne{font-size:13px;font-weight:bold;padding:9px;flex:none;background:#fffaf0;box-shadow:0 1px 4px #07595212}
+#dailyPractice.wordTalk{gap:12px}
+.wordTalk .speaker,.wordTalk .talkOptions{display:flex;gap:11px;align-items:center}
+.wordTalk .speaker i{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px white,0 0 0 3px #b9d5c9;background-repeat:no-repeat}
+.wordTalk .speaker div{display:grid;gap:1px}
+.wordTalk .speaker small,.wordTalk .speaker span,.wordTalk .talkOptions small,.wordTalk .myTurn small{font-size:14px;color:#37655f}
+.wordTalk .speaker span{margin-left:auto}
+#dailyPractice #partnerQ{background:#e1f2e9;padding:16px;gap:12px;border-radius:6px 18px 18px 18px;text-align:left;justify-content:space-between}
+#partnerQ strong,#dailyPractice.wordTalk #model span,#dailyPractice.wordTalk #peek{font:650 clamp(19px,2vw,23px)/1.35 'Segoe UI',sans-serif;overflow-wrap:anywhere}
+#partnerQ small{display:block;font-size:16px;line-height:1.4;font-weight:500;margin-top:5px}
+#partnerQ svg,.wordTalk #model svg{width:20px;height:20px;flex:none}
+#dailyPractice .myTurn{background:#f9eed9;border-radius:18px 6px 18px 18px;padding:14px 18px;text-align:right;margin-left:8%}
+#dailyPractice .myTurn h3,#dailyPractice.wordTalk #peek{color:#664321;padding:2px 0 0;background:none}
+.wordTalk .talkOptions{justify-content:space-between;min-height:44px}
+#dailyPractice.wordTalk #switchScene{font-size:14px;min-height:40px;padding:6px;background:none}
+.wordTalk #response{display:grid;gap:5px}
+#dailyPractice.wordTalk .pace{text-align:center;margin:0;font-size:14px}
+#dailyPractice.wordTalk #hintReminder{font-size:13px;color:#935716}
+#dailyPractice.wordTalk #model{min-height:54px}
+@media(max-width:600px),(max-height:760px){
+ #dailyPractice.wordTalk{gap:8px}
+ #dailyPractice #partnerQ,#dailyPractice .myTurn{padding:10px 13px}
+ #dailyPractice .myTurn h3{font-size:18px}
+ #dailyPractice.wordTalk #model{min-height:44px;font-size:16px}
+ .wordTalk .speaker i{width:42px;height:42px}
+ .wordTalk .speaker small,.wordTalk .speaker span,.wordTalk .talkOptions small,.wordTalk .myTurn small,#dailyPractice.wordTalk .pace{font-size:13px}
+ .wordTalk #response{gap:2px}
+ .wordTalk .reviewAction button{font-size:14px;padding:6px}
+}
+@media(max-width:385px){
+ .roundFlags{gap:3px 9px}
+ .autoWords,.roundFlags small{font-size:12px}
+ #dailyPractice.wordTalk .speaker span{display:none}
+ #dailyPractice.wordTalk .talkOptions{flex-wrap:wrap;gap:0}
+}
+.atlas.page2{background-image:url(assets/scenes2.webp)}
+.atlas.page3{background-image:url(assets/scenes3.webp)}
+.band0{--level:#94500a;--fill:#ffdf9a}
+.band1{--level:#008878;--fill:#daf3e6}
+.band2{--level:#235faf;--fill:#dfedff}
+.band3{--level:#954498;--fill:#f5e4fb}
+#map .legend[aria-pressed="true"],#map .legend[aria-pressed="true"]:hover{background:#fff4cf!important;color:#173d43;box-shadow:0 0 0 1px #ffd777}
+.caption{gap:8px}
+.picturePages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 6px}
+.picturePages button{background:#073c42;color:#e3f1ef;min-height:34px;font-size:14px;border-radius:9px;padding:6px}
+.picturePages button[aria-pressed="true"]{background:#ffdf99;color:#462f0d}
+.sceneNav{margin-top:0;gap:7px}
+.sceneNav button{gap:7px}
+.sceneNav .atlas{width:29%;min-height:50px}
+#wordsToday,.wordLink{background:#dbf4e8;color:#165b50}
+#body .wordLink span{display:grid;gap:4px;text-align:left}
+#body .wordLink span small{font:600 17px 'Segoe UI',sans-serif;color:#17564f}
+#body .wordLink b{white-space:nowrap;font-size:14px}
+.doneWords{padding:17px;gap:10px;min-height:0}
+.doneWords img{width:78px}
+.doneWords p{margin:2px auto}
+#vocab .levels button{gap:4px}
+#responseWord{line-height:1.5}
+#bands button,#bookFilter button{padding-inline:7px}
+@media(min-width:851px) and (max-height:800px){
+ .shell:has(.finder){max-width:min(1120px,calc((100dvh - 254px)*2.26))}
+ .sceneNav button{font-size:14px}
+ .regionHint{display:none}
+}
+@media(max-width:1100px){
+ .caption{gap:6px}
+ .legend{font-size:13px;padding:6px 7px}
+ .regionHint{display:none}
+ .sceneNav button{font-size:13px}
+ .sceneNav .atlas{width:27%}
+ #vocab .levels button{flex-direction:column}
+}
+@media(max-width:660px){
+ .legend{font-size:11px;gap:4px;padding:7px}
+ #map .caption:has(#resume:not([hidden])){flex-wrap:wrap}
+ .caption #resume{font-size:11px;padding:4px 7px}
+ .picturePages{gap:4px}
+ .picturePages button{padding:3px 0;font-size:clamp(11px,3vw,13px);line-height:1.25}
+ .sceneNav{gap:5px}
+ .sceneNav button{min-height:42px}
+ .sceneNav .atlas{min-height:42px;width:30%}
+ #vocab .levels button{padding:9px 2px;font-size:13px;gap:0}
+ #vocab .levels small{font-size:11px}
+ #bands button,#bookFilter button{font-size:13px;padding:9px 1px}
+ #body .wordLink span small{font-size:14px}
+ #body .wordLink b{font-size:12px}
+ #body .wordLink{font-size:14px;gap:7px}
+}
+@media(max-width:500px){
+ #map .caption:has(#resume:not([hidden])){padding-top:0}
+ #map .caption #resume{position:absolute;right:6px;bottom:40px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .picturePages{margin:6px 0}
+ .picturePages button{min-height:28px}
+ .sceneNav button{font-size:12px}
+ .sceneNav .atlas{display:none}
+}

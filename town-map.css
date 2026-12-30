@@ -1,0 +1,80 @@
+/* Both paintings use a 100 x 100 coordinate space, including on narrow phones. */
+#home #map{background-size:100% 100%;background-position:center;container-type:inline-size}
+#map .pin{z-index:3;padding:.34em .61em;font-size:clamp(12px,2.87cqw,16px);min-height:26px}
+#map .pin:after{content:"";position:absolute;inset:-3px -2px -4px;border-radius:24px}
+#map .destination{color:white;background:#085e62;border:1.5px solid #fff5d5;gap:.33em;box-shadow:0 2px 1px #17323a7a,0 3px 9px #092e3b54}
+#map .destination:before{display:none}
+#map .destination svg{height:1.07em;width:1.07em;color:#ffe399;stroke-width:2.4}
+#map .destination.daily{background:#ffdd86;color:#5c3905;border-color:#fff9e2}
+#map .destination.daily svg{color:#a04b16;fill:#ea7642}
+#map .destination.daily small{background:#75440c1c;padding:.01em .39em;border-radius:20px;font:700 .81em/1.55 'Segoe UI',sans-serif}
+#map .destination.daily.stamped{color:white;background:#126549}
+#map .destination.daily.stamped svg{stroke:#ffdd86;fill:#ffdd86}
+#map .destination.daily.stamped small{background:#fff2}
+#map .pin[aria-pressed=true],#map .pin:hover:not(:disabled){background:#ffd16c;color:#513604;outline:2px solid ivory;z-index:4}
+#map .pin[aria-pressed=true] svg,#map .pin:hover:not(:disabled) svg{color:#523208}
+#map .pin:focus-visible{outline:3px solid white;box-shadow:0 0 0 6px #073f44}
+#map .pin:active:not(:disabled){transform:translate(-50%,-50%)}
+#map #hero{width:9.4%;filter:drop-shadow(0 2px 1px #331c12a8) drop-shadow(0 0 1.6px white) drop-shadow(0 0 2px #fff2c2)}
+#map #regions{z-index:6}
+#map .caption{z-index:5}
+#map .legend[aria-pressed=true]:not(:disabled){background:#fff1c6!important;color:#183e45}
+#map .caption .legend{background:#08394af0;color:white;box-shadow:0 0 0 1px #ffffff95}
+#map .caption .legend:hover{background:#005960}
+#map .caption .legend i{width:8px;height:8px}
+#station{display:flex;flex-direction:column;min-width:0}
+#stationScene{position:relative;flex:1 1 auto;min-height:125px;max-height:300px;aspect-ratio:auto;overflow:hidden}
+#stationScene.plaza{background-position:50% 45%;background-size:116%}
+#stationScene.atlas{background-size:200% auto;background-position:0 0}
+#stationScene>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(30deg,#073139f7,transparent 78%);padding:5%;color:white}
+#stationScene small{color:#ffdf97;font-weight:bold;font-size:15px}
+#stationName{font-size:clamp(26px,3vw,42px);letter-spacing:-.05em}
+#stationInfo>b{display:block;font-size:21px}
+#stationInfo p{margin:4px 0 14px;line-height:1.45}
+#stationInfo>div{background:#e5f1e9;border-radius:14px;padding:12px 16px}
+#stationInfo>div small{color:#1b6d63;font-weight:bold}
+#stationInfo strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:19px;overflow-wrap:anywhere}
+.stationNav{display:flex;gap:8px}
+.stationNav button{flex:1;min-width:0}
+#station .inner{gap:12px}
+@media(max-width:850px){
+ #stationScene{height:110px;min-height:0}
+ #stationScene>div{padding:10px 15px}
+ #stationScene small{font-size:13px}
+ #station .inner{padding:12px 15px;gap:9px}
+ #stationInfo>b,#stationInfo strong{font-size:17px}
+ #stationInfo p{font-size:14px;margin:3px 0 8px}
+ #stationInfo>div{padding:8px 12px}
+ .stationNav button{font-size:14px}
+}
+@container(max-width:478px){
+ #map .pin{font-size:clamp(11px,3.25cqw,13px);padding:.34em .52em;gap:.25em;min-height:24px}
+ #map .pin.daily small{display:none}
+ #map .pin.daily.stamped small{display:block}
+ #map #regions button{font-size:12px;padding:5px 8px}
+ #map #regions{padding:2px;top:1.2%}
+ #map .caption .legend{font-size:12px;padding:5px 7px;gap:4px}
+ #map .caption .regionHint{display:none}
+}
+@container(max-width:370px){
+ #map .pin{padding:.31em .47em}
+ #map #regions button{font-size:11px;padding:4px 7px}
+ #map #regions{border-radius:11px}
+ #map .caption .legend{font-size:11px;padding:5px 7px}
+ #map .caption{padding:4% 1% 2%;gap:5px}
+
+}
+#map>#resume{position:absolute;top:2%;right:2%;z-index:6;max-width:51%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container(max-width:478px){
+ #map>#resume{top:1%;font-size:11px;padding:3px 6px;line-height:1.45}
+}
+@media(min-width:620px) and (max-height:540px) and (orientation:landscape){
+ #stationScene{height:76px}
+ #station .inner{padding:8px 12px;gap:6px}
+ #stationName{font-size:22px}
+ #station .inner button{font-size:14px;padding:7px}
+ #stationInfo>div{padding:5px 10px}
+ #stationInfo strong{font-size:16px}
+ #stationInfo p{display:none}
+ #stationInfo>b{font-size:15px;margin-bottom:4px}
+}

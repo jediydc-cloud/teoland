@@ -1,0 +1,100 @@
+#paths{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:13px;margin:0 0 14px}
+#paths button{position:relative;justify-content:flex-start;gap:15px;background:#fff9e8;padding:0 14px 0 0;border-radius:16px;text-align:left;overflow:hidden;box-shadow:0 4px 0 #07263066;font-size:17px;color:#113c43;line-height:1.35}
+#paths button:after{content:"›";font:27px Georgia;margin-left:auto;color:#49877a}
+#paths #daily{background:linear-gradient(110deg,#ffdf8f,#ffe9b5);padding-left:12px}
+#daily img{height:58px;width:60px;object-fit:contain}
+#daily b{font-size:13px;border-radius:20px;padding:3px 9px;background:#ffffffa6;vertical-align:middle}
+#daily>i{width:24%;height:7px;background:#b4723438;border-radius:12px;margin-left:auto}
+#daily>i i{background:#008978;height:100%;display:block;border-radius:12px;transition:width .2s}
+#paths small,.passport small{display:block;font-size:13px;font-weight:500;opacity:.85;margin-top:2px}
+.art{background:url(assets/rooms.webp) center top/100% 200%}
+.art.read{background-position:center bottom}
+.portal i{flex:0 0 36%;aspect-ratio:2}
+#body .task{padding:10px 13px;gap:12px}
+.task span{flex:1}.task small,.scriptRow small,#bookList small{display:block;font-size:13px;font-weight:500;margin-top:3px}
+.task em,.week span,.scriptRow i{display:grid;place-items:center;font:700 14px/1 Arial;background:#fff9df;color:#356360;border-radius:50%;width:29px;height:29px;flex:none}
+.task.solved em,.week .ink{color:white;background:#078778}
+.passport{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#105258;color:#fff9e5;padding:16px;border-radius:17px;flex-wrap:wrap}
+.passport b{font-size:20px}
+.week{display:flex;gap:4px}.week span{background:#ffffff24;color:white}.week .ink{background:#ffd784;color:#154c49}
+.sub,.callout{font-size:14px;background:#fff0c9;padding:11px 14px;border-radius:12px}
+#dailyPractice{display:grid;gap:12px;font-size:17px}
+#dailyPractice h3{padding:18px;background:#ecf2e7;margin:0;border-radius:14px}
+#dailyPractice b,#dailyPractice #model{font-size:21px}
+#dailyPractice #response p{margin-bottom:15px}
+.ratings,.tools{display:flex;gap:8px}
+.ratings button,.tools button{flex:1;padding-inline:6px}
+#bookList{display:grid;gap:7px}#bookList .item b{flex:none}#bookList .item{gap:6px}
+#bookList .rank{display:inline-block;margin-right:7px}
+#solo{grid-template-columns: .9fr 1.1fr;align-items:stretch}
+.scenery{aspect-ratio:2;position:relative}
+.scenery b{position:absolute;left:16px;top:15px;background:#0d414bea;color:white;padding:5px 13px;border-radius:18px;font-size:14px}
+.description{padding:16px 22px 11px}
+.description h2{font-size:21px;margin:0 0 3px}
+.description p,.credit{font-size:14px}
+.credit{display:block;margin-top:5px;color:#17776d;line-height:1.35}
+.script{padding:0 14px 14px}
+.scriptRow{width:100%;font:17px/1.25 Georgia,serif;padding:7px 11px;justify-content:flex-start;text-align:left;background:transparent;gap:10px}
+.scriptRow i{width:22px;height:22px;background:#efe9d9;font-size:12px}
+.scriptRow[aria-pressed=true],.scriptRow.playing{background:#d8eee5;color:#0f5f53}
+.scriptRow.playing i{background:#118e78;color:white}
+.divider{font-size:12px;color:#84613e;margin:7px 12px;padding-top:7px;border-top:1px dashed #bda886}
+.booth{padding:24px;display:flex;flex-direction:column;gap:14px}
+.booth .top button{padding:9px 12px}
+.booth #rateSolo{margin-left:auto}
+.rowInfo{font-size:15px;margin-top:3px}
+.excerpt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;flex:1;gap:13px;padding:25px;min-height:170px;text-align:left;border-radius:18px;background:linear-gradient(125deg,#e4f2ea,#f1f5e9)}
+.excerpt strong{font:600 clamp(25px,2.4vw,36px)/1.28 Georgia,serif;letter-spacing:-.4px;color:#133f43}
+.excerpt small{display:flex;gap:6px;align-items:center;color:#247365}
+.excerpt span{font-size:17px;font-weight:500}
+.whole{gap:7px;padding:15px}
+.whole div{font:18px Georgia,serif}.whole p{font-size:14px;margin-bottom:7px}
+.description button{padding:5px 10px;font-size:13px;margin-top:6px}
+#body .rewrite{display:grid;gap:6px;font-size:14px;grid-template-columns:1fr}
+.rewrite input{width:100%;min-width:0;padding:8px;border-radius:7px;border:1px solid #89bdb2;color:var(--ink);font:16px/1.25 Georgia,serif}
+#solo .scriptRow,#solo .whole,#solo .excerpt{overflow-wrap:anywhere}
+#solo .scriptRow span{min-width:0}
+#solo .tools #loops{flex:1.4}
+#soloStatus{font-size:14px;color:#31796d;min-height:22px;text-align:center}
+.tools #lineNext{flex:2}.tools .hot{color:white;background:#c5432b}
+@media(min-width:851px) and (max-height:815px){
+ .shell:has(#home:not([hidden])){width:min(1030px,96vw)}
+ #paths{margin-bottom:11px}
+ .inner{gap:7px;padding:11px 16px}
+ #scene{min-height:24px}
+ .cover{min-height:125px}
+ .sample{padding-block:9px}
+ #card .wide{padding-block:11px}
+ #solo .scenery{max-height:200px;width:100%;background-size:cover;background-size:100% 200%}
+ .booth{gap:10px;padding:18px}
+ .description{padding:12px 17px 8px}
+}
+@media(max-width:1050px){#paths button{font-size:16px;gap:8px}#paths small{font-size:12px}#daily>i{display:none}.booth .top button,.tools button{font-size:14px;padding-inline:6px}}
+@media(max-width:850px){
+ #paths{grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px}
+ #paths #daily{grid-column:1/-1;height:54px;gap:8px}
+ #daily img{height:50px;width:46px}
+ #daily>i{display:block;width:17%}
+ #paths button{padding-right:6px;gap:8px;border-radius:13px;font-size:15px}
+ #paths small{font-size:12px}
+ #paths .portal small{display:none}
+ #paths button:after{margin-left:auto;content:''}
+ #paths .portal i{height:48px;flex-basis:36%;background-size:auto 200%}
+ #solo{grid-template-columns:1fr}.scenery{aspect-ratio:auto;height:100%;min-height:110px;background-size:auto 200%}
+ .desk{display:grid;grid-template-columns:30% auto}
+ .script{display:none}
+ .scenery b{font-size:11px;left:4px;top:5px;padding:4px 6px}
+ .booth{gap:10px;padding:14px}.booth .top button{font-size:13px;padding:8px}
+ .description{padding:10px}.description h2{font-size:17px}.description p,.credit{font-size:13px}
+ .excerpt{gap:8px;padding:16px;min-height:150px}
+ .rowInfo,.rowInfo span{font-size:13px}
+ .tools{gap:5px}.tools button,.ratings button{font-size:13px;padding:11px 3px}
+ .whole div{font-size:16px}
+ #body .task{gap:7px;padding:9px}.task small{font-size:12px}
+ .passport{padding:12px}.week span{width:26px;height:26px}
+}
+@media(max-width:390px){
+ .booth .top button{font-size:12px;padding:8px 6px}
+ #paths .portal{gap:6px;font-size:14px}#daily>i{display:none}
+ .tools button{font-size:12px}
+}
