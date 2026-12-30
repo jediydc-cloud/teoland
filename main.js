@@ -37,7 +37,6 @@ function tick(){
  }
  stats()
 }
-setInterval(tick,1000)
 const ranks=['왕초급','초급','중급','고급']
 const face=(el,i)=>{
  const sheet=i<6?'people.webp':i<10?'neighbors.webp':i===10?'dana.webp':'partners.webp',c=i<6?3:2,b=i<6?i:i<10?i-6:i-11
@@ -108,6 +107,8 @@ function init(){
  document.title='테오랜드 0.8.10 · 테오와 떠나는 '+COURSE.language+' 여행'
  $('#edition').textContent='테오와 떠나는 '+COURSE.language+' 여행'
  buildMap()
+ lastTick=Date.now()
+ setInterval(tick,1000)
  $$('#level button').forEach((el,i)=>el.onclick=()=>mode(i))
  travel(p,s.stamps[topic().id]&&s.positions[topic().id]==null?recentTopic(p):t,false)
  if(saveError)toast('이 브라우저에서는 기록 저장이 어려워요.')
