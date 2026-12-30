@@ -3,7 +3,8 @@
 // named stops so a move between districts never renumbers lessons or progress.
 const districts=[
  {name:'바닷가 마을',image:'seaside89.webp',entry:1},
- {name:'국제항',image:'port89.webp',entry:11}
+ {name:'국제항',image:'port89.webp',entry:11},
+ ...['신도시','대학가','산업단지','해외여행지'].map((name,i)=>({name,image:'maps90.webp',entry:15+4*i}))
 ]
 const mapStops=new Map()
 function stopAt(key,region,x,y,tx,ty,arrows,room){
@@ -32,17 +33,33 @@ stopAt('square',0,45,46.5,60,54,[6,3,2,9],
 stopAt(11,1,22,23,31,36.5,[2,0,0,'words'])
 stopAt(0,1,53,16.5,51,30,[11,0,12,'fountain'])
 stopAt(12,1,78.5,25,67,37.8,[0,12,12,10])
-stopAt(10,1,83,43.6,75,57.5,['fountain',12,10,13])
+stopAt(10,1,83,43.6,75,57.5,['fountain',12,15,13])
 stopAt(14,1,23,67,30,81,[7,'words',13,14])
-stopAt(13,1,74,67.5,65,81.5,[14,10,13,13])
+stopAt(13,1,74,67.5,65,81.5,[14,10,17,13])
 stopAt('words',1,16.5,41.5,23,55.5,['words',11,'fountain',14],
  {name:'단어 탐험',icon:'compass',action:'words',art:'atlas'})
 stopAt('fountain',1,49,46.5,51,60.5,['words',0,10,13],
  {name:'퀘스트',icon:'flag',action:'daily',art:'plaza'})
+for(let i=2;i<districts.length;i++){
+ const a=districts[i].entry,mid='square'+i
+ const prior=i===2?10:a-3,lower=i===2?13:a-1
+ const next=i===districts.length-1?4:a+4
+ stopAt(a,i,22,26,31,40,[prior,a,a+1,mid])
+ stopAt(a+1,i,78,26,69,40,[a,a+1,next,mid])
+ stopAt(a+2,i,22,67,33,81,[lower,mid,a+3,a+2])
+ stopAt(a+3,i,78,67,67,81,[a+2,mid,next+2,a+3])
+ stopAt(mid,i,50,46,50,62,[a+2,a,a+1,a+3],
+   {name:'퀘스트',icon:'flag',action:'daily',art:'plaza'})
+}
+function regionArt(el,n){
+ el.style.backgroundImage=n==null?'':'url("assets/'+districts[n].image+'")'
+ el.style.backgroundSize=n>=2?'201% 201%':''
+ el.style.backgroundPosition=n>=2?(n%2?99.8:0.2)+'% '+(n>3?99.8:0.2)+'%':''
+}
 let mapPoint=null
 const activeStop=()=>mapStops.get(mapPoint??p)
 const roomSelected=()=>!!activeStop()?.room
-const lastStop=[null,null]
+const lastStop=Array(districts.length).fill(null)
 
 function buildMap(){
  $('#regions').innerHTML=districts.map((r,i)=>'<button data-region="'+i+'">'+r.name+'</button>').join('')
@@ -111,7 +128,7 @@ function showStop(dest,animate=true){
  }
  here.style.left=dest.tx+'%';here.style.top=dest.ty+'%'
  const n=dest.region,map=$('#map')
- map.style.backgroundImage='url("assets/'+districts[n].image+'")'
+ regionArt(map,n)
  map.dataset.district=n
  map.setAttribute('aria-label',districts[n].name+' 지도')
  $$('#regions button').forEach((el,i)=>el.setAttribute('aria-pressed',n===i))
@@ -121,7 +138,12 @@ function showStop(dest,animate=true){
  }
  const last=s.route
  $('#resume').hidden=!last||!places[last[0]]?.lessons[last[1]]||!s.positions[last.join('-')]||(!dest.room&&last[0]===p&&last[1]===t)
- if(!$('#resume').hidden)$('#resume').textContent=places[last[0]].name+' 이어하기'
+ if(!$('#resume').hidden){
+  const button=$('#resume')
+  button.title=places[last[0]].name+' · '+places[last[0]].lessons[last[1]].title+' 이어하기'
+  button.setAttribute('aria-label',button.title)
+  button.textContent='이어하기'
+ }
  $('#card').hidden=!!dest.room
  $('#station').hidden=!dest.room
  $$('.legend').forEach((el,j)=>el.setAttribute('aria-pressed',s.focus===j))
@@ -136,8 +158,7 @@ function selectRoom(v,animate=true){
  const idx=book?s.reading[book.id]?.index||0:0
  const cover=$('#stationScene')
  cover.className=v.art
- if(daily)cover.style.backgroundImage='url("assets/'+districts[v.region].image+'")'
- else cover.style.backgroundImage=''
+ regionArt(cover,daily?v.region:null)
  $('#stationName').textContent=daily?'오늘의 15분':v.name
  $('#stationArea').textContent=districts[v.region].name+'　/　'+(daily?'분수 광장':studio?'개인방송실':words?'탐험관':'낭독')
  const info=$('#stationInfo')
@@ -147,7 +168,7 @@ function selectRoom(v,animate=true){
  }else if(words){
   info.innerHTML='<b>그림 속 단어부터 회화까지</b><p>물건을 찾고, 배운 단어로 직접 말해 보세요.</p><div><small>만난 단어</small><strong>'+number(Object.keys(vocab.cards).length)+' / '+number(lex.length)+'개</strong></div>'
  }else{
-  info.innerHTML='<b>오늘의 퀘스트</b><p>두 지역 어디서든 오늘의 학습을 이어갈 수 있어요.</p><div><small>오늘의 진도</small><strong id="roomQuestStatus"></strong></div>'
+  info.innerHTML='<b>오늘의 퀘스트</b><p>어느 지역에서든 오늘의 학습을 이어갈 수 있어요.</p><div><small>오늘의 진도</small><strong id="roomQuestStatus"></strong></div>'
  }
  $('#visitRoom').textContent=(daily?'퀘스트 열기':words?'단어 탐험 시작':idx?'이어서 연습하기':studio?'자기소개 연습하기':'낭독 시작하기')+'　›'
  const more=$('#stationMore')

@@ -39,6 +39,13 @@ function tick(){
 }
 const ranks=['왕초급','초급','중급','고급']
 const face=(el,i)=>{
+ if(i>=15&&i<places.length){
+  const n=i-15
+  el.style.backgroundImage='url(assets/faces90.webp)'
+  el.style.backgroundSize='406% 406%'
+  el.style.backgroundPosition=(1+(n%4)*98/3)+'% '+(1+Math.floor(n/4)*98/3)+'%'
+  return
+ }
  const sheet=i<6?'people.webp':i<10?'neighbors.webp':i===10?'dana.webp':'partners.webp',c=i<6?3:2,b=i<6?i:i<10?i-6:i-11
  el.style.backgroundImage='url(assets/'+sheet+')'
  el.style.backgroundSize=i===10?'cover':(100*c+3)+'% 203%'
@@ -47,7 +54,7 @@ const face=(el,i)=>{
 const visited=i=>s.seen[i]||[]
 function recentTopic(index,level=s.focus){
  const pool=places[index].lessons
- if(level===0)return pool.findIndex(l=>l.starter)
+ if(level===0&&pool.filter(l=>l.starter).length===1)return pool.findIndex(l=>l.starter)
  const previous=s.visits[index]
  const available=pool.map((l,i)=>i).filter(i=>i!==previous&&!(index===p&&i===t))
  let deck=available.filter(i=>!visited(index).includes(i))
@@ -87,7 +94,7 @@ function travel(i,j,animate=true){
  showStop(mapStops.get(i),animate)
  face($('.cover .face'),p);$('#place').textContent=dest.name+'　/　'+dest.lessons.length+'개 상황'
  $('#name').textContent=dest.npc;$('#role').textContent=dest.role+' · 회화 파트너'
- $('#random').textContent=s.focus===0?'다른 장소 ↻':'다른 주제 ↻'
+ $('#random').textContent=s.focus===0&&place().lessons.filter(l=>l.starter).length===1?'다른 장소 ↻':'다른 주제 ↻'
  $('#title').textContent=topic().title;$('#scene').textContent=topic().scene
  $('#rank').textContent=ranks[topic().level];$('#rank').className='rank band'+topic().level
  $('#topicIndex').textContent=(s.stamps[topic().id]?'✓ 완료':'오늘의 장면')+' · '+topic().pairs.length+'문답'
@@ -104,7 +111,7 @@ function mode(index){
  storeIt()
 }
 function init(){
- document.title='테오랜드 0.8.10 · 테오와 떠나는 '+COURSE.language+' 여행'
+ document.title='테오랜드 0.9.0 · 테오와 떠나는 '+COURSE.language+' 여행'
  $('#edition').textContent='테오와 떠나는 '+COURSE.language+' 여행'
  buildMap()
  lastTick=Date.now()
@@ -127,9 +134,40 @@ $('#close').onclick=closePanel
 $('#panel').onclose=()=>{if(!$('#panel').open&&($('#allTerms')||$('#dailyPractice')))sound.stop();if(focusBefore?.isConnected&&focusBefore.offsetWidth)focusBefore.focus({preventScroll:true});lastTick=Date.now()}
 function catalog(){
  const current=place().lessons
- openPanel(place().name+' · '+current.length+'개 주제','<div id="bands" class="tab">'+['전체',...ranks].map((name,i)=>'<button data-level="'+(i-1)+'" aria-pressed="'+(i===0)+'" '+(i&&!current.some(l=>l.level===i-1)?'disabled':'')+'>'+name+'</button>').join('')+'</div><div id="list"></div>')
+ openPanel(place().name+' · '+current.length+'개 주제','<input id="findTopic" type="search" aria-label="모든 지역 주제 검색" placeholder="모든 지역 검색 · 셔틀랙, 가격 협상, airport"><div id="bands" class="tab">'+['전체',...ranks].map((name,i)=>'<button data-level="'+(i-1)+'" aria-pressed="'+(i===0)+'" '+(i&&!current.some(l=>l.level===i-1)?'disabled':'')+'>'+name+'</button>').join('')+'</div><div id="list"></div>')
+ let band=-1
+ const matchKey=text=>text.toLowerCase().replace(/[ ·]/g,'')
+ const search=$('#findTopic')
+ search.oninput=()=>filter(band)
+ search.onkeydown=e=>{
+  if(e.isComposing||e.keyCode===229)return
+  if(e.key==='ArrowDown'||e.key==='Enter'){
+   e.preventDefault();e.stopPropagation()
+   const first=$('#list button')
+   if(e.key==='Enter'&&$('#list').childElementCount===2)first?.click()
+   else first?.focus()
+  }
+ }
  function filter(level){
-  $$('#bands button').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.level===level))
+  band=level
+  const query=matchKey(search.value.trim())
+  $('#heading').textContent=query?'모든 지역 · 주제 검색':place().name+' · '+current.length+'개 주제'
+  $$('#bands button').forEach(el=>{el.setAttribute('aria-pressed',+el.dataset.level===level);el.disabled=!query&&+el.dataset.level>=0&&!current.some(l=>l.level===+el.dataset.level)})
+  if(query){
+   const hits=[]
+   places.forEach((v,i)=>v.lessons.forEach((l,j)=>{
+    if(level>=0&&l.level!==level)return
+    const header=districts[mapStops.get(i).region].name+' · '+v.name
+    const key=matchKey(header+' '+v.role+' '+v.npc+' '+l.title)
+    if(key.includes(query)||matchKey(l.pairs[0][0]+' '+l.scene).includes(query))
+     hits.push({i,j,l,header,priority:matchKey(l.title).includes(query)?0:key.includes(query)?1:2})
+   }))
+   hits.sort((a,b)=>a.priority-b.priority||a.l.level-b.l.level)
+   $('#list').innerHTML='<p id="foundCount">'+(hits.length?number(hits.length)+'개 주제'+(hits.length>100?' · 먼저 100개를 표시해요. 더 구체적으로 검색해 보세요.':''):'일치하는 주제가 없어요. 장소나 설비 이름을 짧게 입력해 보세요.')+'</p>'+hits.slice(0,100).map(({i,j,l,header})=>'<button class="item" data-place="'+i+'" data-j="'+j+'"><span><small>'+esc(header)+' · '+ranks[l.level]+'</small>'+esc(l.title)+'</span><b>'+(s.stamps[l.id]?'✓ 연습함':s.positions[l.id]?'이어하기':'선택')+' ›</b></button>').join('')
+   $$('#list button').forEach(el=>el.onclick=()=>{const i=+el.dataset.place,j=+el.dataset.j;closePanel();setFocus(places[i].lessons[j].level);travel(i,j);if(innerWidth<=850)$('#card').scrollIntoView({block:'nearest'})})
+   $('#panel').scrollTop=0
+   return
+  }
   $('#list').innerHTML=current.map((l,i)=>level>=0&&level!==l.level?'':'<button class="item '+(i===t?'gold':'')+'" data-j="'+i+'"><span><small class="rank band'+l.level+'">'+ranks[l.level]+'</small>'+esc(l.title)+'</span><b>'+(s.positions[l.id]?'이어하기 '+(s.positions[l.id]+1):s.stamps[l.id]?'✓ 연습함':l.pairs.length+'문답')+'</b></button>').join('')
   $$('#list button').forEach(el=>el.onclick=()=>{closePanel();const j=+el.dataset.j;if(s.focus===0||current[j].starter)setFocus(current[j].level);travel(p,j)})
   $('#panel').scrollTop=0
@@ -138,7 +176,7 @@ function catalog(){
  filter(-1)
 }
 $('#catalog').onclick=catalog
-$('#random').onclick=()=>s.focus===0?route(0):travel(p,recentTopic(p))
+$('#random').onclick=()=>s.focus===0&&place().lessons.filter(l=>l.starter).length===1?route(0):travel(p,recentTopic(p))
 function part(side,i=k){
  const q=side==='q',id=topic().id+'-'+i,alt=!q&&s.choices[id]===1
  if(q&&followUp(i))return {id:id+'f',text:followUp(i)[0],voice:p,side}
@@ -297,10 +335,10 @@ function finish(){
  showSummary()
 }
 function showSummary(){
- openPanel('한 장면을 마쳤어요','<div class="finish"><img src="assets/teo.webp" alt="">'+esc(topic().title)+'<br><b>'+topic().pairs.length+'문답 · '+clock(session)+'</b></div><p>'+(topic().starter?'짧은 대답 12개를 두 가지씩 연습할 수 있어요.':'20개 답변과 단어 20개, 표현 20개가 있는 장면이에요.')+' 힌트를 쓴 문답과 오늘 복습할 표현을 수첩에 담았어요.</p><button id="dayNext">오늘의 15분 · 다음 연습으로</button><button id="skim">이번 주제 단어·표현 다시 보기</button><button class="gold" id="self">첫 문장 떠올리기</button><button id="more">'+(s.focus===0?'왕초급 다른 장소':place().name+'의 다른 대화')+'</button><button id="return">마을로 돌아가기</button>')
+ openPanel('한 장면을 마쳤어요','<div class="finish"><img src="assets/teo.webp" alt="">'+esc(topic().title)+'<br><b>'+topic().pairs.length+'문답 · '+clock(session)+'</b></div><p>'+(topic().starter?'짧은 대답 12개를 두 가지씩 연습할 수 있어요.':'20개 답변과 단어 20개, 표현 20개가 있는 장면이에요.')+' 힌트를 쓴 문답과 오늘 복습할 표현을 수첩에 담았어요.</p><button id="dayNext">오늘의 15분 · 다음 연습으로</button><button id="skim">이번 주제 단어·표현 다시 보기</button><button class="gold" id="self">첫 문장 떠올리기</button><button id="more">'+(s.focus===0&&place().lessons.filter(l=>l.starter).length===1?'왕초급 다른 장소':place().name+'의 다른 대화')+'</button><button id="return">마을로 돌아가기</button>')
  $('#dayNext').onclick=()=>{home();dailyPanel()}
  $('#skim').onclick=()=>skim()
- $('#self').onclick=()=>{keep(topic().id+'-0');start(0,true)};$('#more').onclick=()=>{home();if(s.focus===0)route(0);else $('#start').click()};$('#return').onclick=home
+ $('#self').onclick=()=>{keep(topic().id+'-0');start(0,true)};$('#more').onclick=()=>{home();if(s.focus===0&&place().lessons.filter(l=>l.starter).length===1)route(0);else $('#start').click()};$('#return').onclick=home
 }
 function reviewLine(id){
  const [a,b,c]=id.split('-').map(Number)

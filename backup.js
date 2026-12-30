@@ -48,7 +48,8 @@ const validState=x=>{
   ['originalWarm','words','practiceWords','remix','recall','retry','soloWins'].every(k=>list(d[k]??[],item))&&list(d.links??[],link)))
  const v=x.vocab
  check(obj(v)&&num(v.level,3)&&num(v.scene,atlas.length-1)&&num(v.kind,3)&&obj(v.topics))
- check(dict(v.cards,(c,id)=>id.startsWith('lex-')&&word(id.slice(4))&&obj(c)&&date(c.due)&&num(c.n)&&num(c.seen)&&num(c.miss)&&list(c.pending??[],n=>num(n,3))))
+ const cardIds=new Set(lex.map(x=>x.id))
+ check(dict(v.cards,(c,id)=>cardIds.has(id)&&obj(c)&&date(c.due)&&num(c.n)&&num(c.seen)&&num(c.miss)&&list(c.pending??[],n=>num(n,3))))
  check(dict(v.stars,(_,w)=>word(w))&&list(v.recent??[],r=>obj(r)&&date(r.day)&&word(r.w)))
  check(dict(v.recommend??{},w=>word(w))&&dict(v.spoken??{},(r,w)=>word(w)&&obj(r)&&num(r.slot)&&date(r.day)))
  check(dict(v.places,(r,i)=>{

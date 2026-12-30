@@ -65,10 +65,18 @@ const full=new Map(),recent=new Map()
   return new Promise(resolve=>{
    const u=liveUtterance=new SpeechSynthesisUtterance(line)
    const finish=ok=>{if(liveUtterance===u){liveUtterance=null;pending=null}resolve(ok)}
-   const female=[0,2,4,6,9,10,14,16,17].includes(n)
+   const female=n>=15&&n<places.length?(n-15)%2===0:[0,2,4,6,9,10,14,16,17].includes(n)
    const preferred=list.find(v=>(female?/zira|samantha|susan/i:n===11?/david|alex/i:/mark|daniel/i).test(v.name))
    u.voice=list.find(v=>v.name===selected)||preferred||list[n%list.length];u.lang=u.voice.lang;u.rate=rate*.94
    u.onend=()=>finish(true);u.onerror=()=>finish(false);pending=finish;synth.speak(u)
+  })
+ }
+ async function ready(){
+  if(voices().length||!synth)return
+  await new Promise(resolve=>{
+   function done(){clearTimeout(timer);synth.removeEventListener('voiceschanged',done);resolve()}
+   const timer=setTimeout(done,900)
+   synth.addEventListener('voiceschanged',done)
   })
  }
  async function play(parts,prefs,mark){
@@ -82,12 +90,15 @@ const full=new Map(),recent=new Map()
    const rate=part.own?1:prefs.speed
    let ok=false
    if(part.own){if(clip)ok=await file(clip,1,token)}
-   else if(part.local||prefs.sound==='local'||COURSE.localOnly)ok=await local(part.text,rate,part.voice,prefs.device)
-   else{
+   else if(!part.local&&prefs.sound!=='local'&&!COURSE.localOnly){
     const src=await source(part.id)
     if(token!==seq)return
     if(src)ok=await file(src,rate,token)
-    if(!ok&&token===seq)ok=await local(part.text,rate,part.voice,prefs.device)
+   }
+   if(!ok&&token===seq){
+    await ready()
+    if(token!==seq)return
+    ok=await local(part.text,rate,part.voice,prefs.device)
    }
    if(token!==seq)return
    if(!ok){mark(null,-1);return}
